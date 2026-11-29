@@ -1,11 +1,11 @@
-name: Build Morse
+name: Build RedBall
 on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q Morse-Android.zip
+      - run: unzip -q RedBall-Android.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -13,8 +13,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - run: cd Morse && gradle assembleDebug
+      - run: cd RedBall && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Morse-APK
-          path: Morse/app/build/outputs/apk/debug/app-debug.apk
+          name: RedBall-APK
+          path: RedBall/app/build/outputs/apk/debug/app-debug.apk
