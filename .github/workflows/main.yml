@@ -1,11 +1,11 @@
-name: Build RedBall
+name: Build APK
 on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q RedBall-Android.zip
+      - run: unzip -q Juego-Android.zip -d proj
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -13,8 +13,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - run: cd RedBall && gradle assembleDebug
+      - run: cd "$(ls -d proj/*/ | head -1)" && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: RedBall-APK
-          path: RedBall/app/build/outputs/apk/debug/app-debug.apk
+          name: APK
+          path: proj/*/app/build/outputs/apk/debug/app-debug.apk
